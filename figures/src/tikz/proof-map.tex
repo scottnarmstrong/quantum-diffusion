@@ -1,0 +1,32 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{amsmath,amssymb}
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{ink}{HTML}{191919}\definecolor{line}{HTML}{8a8a8a}
+\definecolor{blue}{HTML}{257DE0}\definecolor{orange}{HTML}{F47230}
+\pagecolor{white}
+\begin{document}
+\begin{tikzpicture}[
+  box/.style={draw=line,line width=.7pt,rounded corners=3pt,align=center,text=ink,minimum height=1.45cm,minimum width=3.9cm,inner xsep=6pt,font=\small,fill=white},
+  thm/.style={box,fill=blue!10,draw=blue},hot/.style={box,fill=orange!12,draw=orange},
+  ar/.style={-{Stealth[length=2.4mm]},line width=.8pt,draw=line},x=1cm,y=1cm]
+\node[box] (P1) at (0,0) {\textbf{1. Two resolvents}\\a random walk appears};
+\node[box] (P2) at (5.4,1.5) {\textbf{2. The flow}\\relative errors pass\\with coefficient one};
+\node[box] (P3) at (5.4,-1.5) {\textbf{3. Three dimensions}\\the noise gets smaller\\at larger lengths};
+\node[box] (P4) at (10.8,1.5) {\textbf{4. Rare regions}\\repair, and the count\\of eigenvalues};
+\node[box] (P5) at (10.8,-1.5) {\textbf{5. Gluing}\\alternating slopes};
+\node[hot] (I) at (16.2,0) {\textbf{6. The induction}\\all lengths,\\with the same $M$};
+\node[box] (P7) at (5.4,-5.2) {\textbf{7. The diffusion matrix}\\one matrix\\at two lengths};
+\node[box] (P8) at (10.8,-5.2) {\textbf{8. Every state}\\one vector\\instead of an average};
+\node[box] (P9) at (16.2,-5.2) {\textbf{9. The spectrum}\\boundary values\\on the real axis};
+\node[thm,minimum width=14.7cm,minimum height=1.2cm] (T) at (10.8,-8.4) {\textbf{10. Theorems 1, 2 and 3}\quad absolutely continuous spectrum, and diffusion at each energy};
+\draw[ar] (P1.east) to[out=20,in=180] (P2.west);\draw[ar] (P1.east) to[out=-20,in=180] (P3.west);
+\draw[ar] (P2)--(P4);\draw[ar] (P3)--(P5);\draw[ar] (P2.south east)--(P5.north west);\draw[ar] (P3.north east)--(P4.south west);
+\draw[ar] (P4.east) to[out=0,in=150] (I.west);\draw[ar] (P5.east) to[out=0,in=210] (I.west);
+\draw[ar] ([xshift=-6mm]I.south) to[out=-110,in=60] (P7.north east);\draw[ar] ([xshift=-2mm]I.south) to[out=-105,in=60] (P8.north east);\draw[ar] (I)--(P9);
+\draw[ar] (P7.south)--(P7.south |- T.north);\draw[ar] (P8)--(T);\draw[ar] (P9.south)--(P9.south |- T.north);
+\draw[ar] (P7)--(P8);\draw[ar] (P9)--(P8);
+\end{tikzpicture}
+\end{document}

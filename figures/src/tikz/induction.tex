@@ -1,0 +1,24 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{amsmath,amssymb}
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{ink}{HTML}{191919}\definecolor{line}{HTML}{8a8a8a}
+\definecolor{blue}{HTML}{257DE0}\definecolor{orange}{HTML}{F47230}
+\pagecolor{white}
+\begin{document}
+\begin{tikzpicture}[
+  box/.style={draw=line,line width=.7pt,rounded corners=3pt,align=center,text=ink,minimum height=1.45cm,minimum width=3.9cm,inner xsep=6pt,font=\small,fill=white},
+  thm/.style={box,fill=blue!10,draw=blue},hot/.style={box,fill=orange!12,draw=orange},
+  ar/.style={-{Stealth[length=2.4mm]},line width=.8pt,draw=line},x=1cm,y=1cm]
+\node[thm,minimum width=5.4cm] (S) at (0,0) {\textbf{Length $J_j$, small cubes}\\relative error at most $e_j$,\\with high probability on each cube};
+\node[box,minimum width=5.4cm] (R) at (7.2,0) {\textbf{Repair}\\where the matrix is atypical,\\change it at a few sites};
+\node[box,minimum width=5.4cm] (F) at (14.4,0) {\textbf{Flow}\\reveal more of the randomness, from $J_j$ to $J_{j+1}$\\cost: $+\,J_{j+1}^{-\gamma}$};
+\node[box,minimum width=5.4cm] (U) at (14.4,-3.6) {\textbf{Undo the repair}\\needs the count of eigenvalues\\near the changed sites};
+\node[box,minimum width=5.4cm] (G) at (7.2,-3.6) {\textbf{Glue}\\small cubes to a large one\\cost: $+\,C(\log J_{j+1})^{-0.47}$};
+\node[thm,minimum width=5.4cm] (T) at (0,-3.6) {\textbf{Length $J_{j+1}=J_j^{B}$, larger cubes}\\relative error at most\\$e_{j+1}=1\cdot e_j+\text{the two costs}$};
+\draw[ar] (S)--(R);\draw[ar] (R)--(F);\draw[ar] (F)--(U);\draw[ar] (U)--(G);\draw[ar] (G)--(T);
+\draw[ar,draw=blue,line width=1.3pt] (T)--(S) node[midway,left=2pt,align=right,text=ink,font=\small]{$j\to j+1$};
+\end{tikzpicture}
+\end{document}

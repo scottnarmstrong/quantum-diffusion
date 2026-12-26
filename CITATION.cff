@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use the paper or the formalization, please cite this repository."
+title: "quantum-diffusion: quantum diffusion in Wegner's orbital model, with a Lean 4 formalization"
+type: software
+authors:
+  - family-names: Armstrong
+    given-names: Scott
+  - family-names: Bou-Rabee
+    given-names: Ahmed
+  - family-names: Kuusi
+    given-names: Tuomo
+abstract: >-
+  The paper "Quantum diffusion in Wegner's orbital model", a guide to its proof, and a complete
+  formalization in Lean 4 and Mathlib. A quantum particle moves on the three-dimensional lattice, with a
+  large but fixed number of orbitals at each site, and all couplings are random and fixed in time.
+  The paper proves that the spectrum is absolutely continuous in the bulk and that the position,
+  divided by the square root of the time, converges in law to a mixture of Gaussians.
+keywords:
+  - quantum diffusion
+  - Wegner orbital model
+  - random Schrödinger operators
+  - delocalization
+  - random band matrices
+  - homogenization
+  - renormalization group
+  - Lean
+  - mathlib
+  - formal verification
+license: Apache-2.0
+repository-code: "https://github.com/scottnarmstrong/quantum-diffusion"

@@ -1,0 +1,114 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Quantum diffusion in Wegner's orbital model"
+  description: >-
+    A Lean 4 / Mathlib formalization of the paper "Quantum diffusion in Wegner's
+    orbital model" (2026, included as paper/quantum-diffusion.pdf). A quantum
+    particle moves on the lattice Z^3 with M orbitals at each site; the
+    Hamiltonian is a random Hermitian Gaussian matrix which couples neighboring
+    sites and is fixed in time. For large fixed M the paper proves purely
+    absolutely continuous spectrum in the bulk and a limit law for the position,
+    a mixture of Gaussians with one diffusion constant for each energy
+    (Theorem 1), the same for random conductances (Theorem 2), and diffusion at
+    a single energy (Theorem 3).
+  authors:
+    - "Scott Armstrong"
+    - "Ahmed Bou-Rabee"
+    - "Tuomo Kuusi"
+  responsible_maintainers:
+    - "Scott Armstrong"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math-ph", "math.PR", "math.SP"]
+  msc2020: ["82B44", "60B20", "81Q10", "47B80", "35B27"]
+
+sources:
+  - title: "Quantum diffusion in Wegner's orbital model"
+    authors: ["AI agents"]
+    type: "article"
+    location: "paper/quantum-diffusion.pdf: Theorems 1, 2 and 3, Proposition 1.1, and the propositions and lemmas of Sections 3 to 22"
+    relationship: "formalizes"
+    note: >-
+      lean/docs/correspondence.md maps the statements of the paper to the Lean
+      declarations, and lean/docs/differences.md lists the differences.
+    license: "all rights reserved; included for reference, not covered by the Apache-2.0 license of the code"
+    author_endorsement: "n/a"
+
+status:
+  scope: >-
+    Complete. Theorems 1, 2 and 3 are proved with everything which they use,
+    including the theorems which the paper cites. The numbered results of the
+    paper are formal statements with proofs as well.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "QD.Final.theorem1"
+      file: "lean/QD/Final.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Main/comparator.json"
+      literature_dependencies: []
+    - declaration: "QD.Final.theorems23"
+      file: "lean/QD/Final.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Main/comparator.json"
+      literature_dependencies: []
+    - declaration: "QDComparator.Main.main"
+      file: "lean/Comparator/Main/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Main/comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "claude-opus-5-5"
+        - "claude-opus-5-6"
+        - "claude-sonnet-5-6"
+      framework: "Claude Code, directed by Scott Armstrong."
+      tool_setup: >-
+        Lean 4 and Mathlib. The Lean statements and their definitions were
+        compared with the paper by agents who had not written them, and then
+        fixed.
+      cost:
+        spend_usd: "not separately tracked (subscription-based usage)"
+        hardware: "one shared Mac"
+  notes: >-
+    The Lean code was written by the listed models; some background files are
+    adapted from earlier projects, see lean/docs/credits.md. Every proof is
+    checked by the Lean kernel. The paper was written by AI agents.
+
+fidelity:
+  divergences: >-
+    See lean/docs/differences.md for internal statements and proofs, and
+    lean/docs/theorems.md for the main theorems. In the theorems: Theorems 2 and
+    3 are one statement, because they share the diffusion matrix; and infinite
+    multiplicity is stated as infinite rank of the matrix of spectral densities,
+    which is proved to be equivalent to the usual definition.
+
+review:
+  status: "ai-reviewed"
+  notes: >-
+    Lean checks each proof against its formal statement. The statements were
+    compared with the paper clause by clause by AI agents who had not written
+    them.
+
+alignment:
+  namespace: "QD"
+  correspondence_table: "lean/docs/correspondence.md"
+  statements:
+    - source: "Theorem 1 (delocalization and quantum diffusion)"
+      lean: "QD.Main.Stmt"
+      module: "QD.Statements.Main"
+      status: "proved"
+    - source: "Theorems 2 and 3 (random conductances; diffusion at one energy)"
+      lean: "QD.RandomLocal.Stmt"
+      module: "QD.Statements.RandomLocal"
+      status: "proved"

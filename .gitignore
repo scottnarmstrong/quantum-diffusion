@@ -1,0 +1,6 @@
+/lean/.lake/
+/figures/src/data/
+*.olean
+*.ilean
+__pycache__/
+*.pyc
