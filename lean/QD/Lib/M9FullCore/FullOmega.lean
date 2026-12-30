@@ -291,7 +291,7 @@ theorem asm_omega {M : ℕ} (hM1 : 1 ≤ M) {a₀ : Fin 3 → ℤ} {n m L : ℕ}
         have h3 : √27 * (3 * εc) ≤ 6 * (3 * εc) := mul_le_mul_of_nonneg_right h27 (by positivity)
         linarith)
     (by
-      refine (h_d_le hh.1 hW0 ?_ ?_ ?_ (by positivity)).trans ?_
+      refine (h_d_le hh.1 hW0 ?_ ?_ ?_ (Nat.cast_nonneg _)).trans ?_
       · rw [hcard, hkf]; exact hX
       · rw [hsL]; exact hY
       · rw [hcard, hkf]; exact hZ
