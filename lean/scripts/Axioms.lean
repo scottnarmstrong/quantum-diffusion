@@ -1,3 +1,5 @@
+module
+
 import QD.Final
 
 /-! The axioms of the main theorems; read by `check-axioms.py`. -/

@@ -37,6 +37,8 @@ only Mathlib. The definitions are copied word for word from the library; the fil
 * `Theorems2and3`: random conductances, and diffusion at one energy, copied from `QD.RandomLocal.Stmt`. The two theorems share the
   diffusion matrix, so they are one statement.
 
+The comments write `ā` for the homogenized matrix, which is called `a_hom` in the paper.
+
 The last theorem states the results; its proof is in `Solution.lean`.
 -/
 
@@ -572,7 +574,7 @@ def Theorem1 : Prop :=
               Tendsto (fun t : ℝ => |t|⁻¹ * sqDisplacement M (evol Φ t (Φ F ψ)) 0)
                 (comap (fun t : ℝ => |t|) atTop) (𝓝 (6 * ∫ s in Set.Icc a b, d s ∂μ)))
 
-/-- **Theorems 2 and 3 (Theorem 2 and Theorem 3), jointly**.
+/-- **Theorems 2 and 3**, as one statement.
 
 Quantifier order: `∀` law `μc` of `c` with `c_*`, `R_dep` satisfying (C1)–(C3), `∀ I`, `∃ M₀ C` and `∃ M₁ : (χ, l) ↦ M₁ χ l`,
 [`ā` exists] `∧ ∀ M ≥ M₀`, `∃ D_M` with the deterministic bounds, such that for every probability space carrying `(c, H)` with `law(c) = μc`
@@ -684,7 +686,22 @@ def Theorems2and3 : Prop :=
 
 end
 
-/-- **Theorems 1, 2 and 3.** -/
+/-- **Theorems 1, 2 and 3.** A quantum particle moves on the lattice `ℤ³` with `M` orbitals at each site. Its Hamiltonian `H` is a random
+Hermitian matrix with independent Gaussian entries, which couple the orbitals of the same site and of neighboring sites. It is sampled
+once and does not change in time. Let `I` be a compact interval in `(-2, 2)`. If the fixed number `M` is large enough, then almost surely:
+
+* **Theorem 1.** The spectrum in `I` is purely absolutely continuous, with infinite multiplicity. For every unit vector with energies in
+  `I`, the law of the position at the time `t`, divided by `√|t|`, converges weakly as `|t| → ∞` to a mixture of the Gaussian laws
+  `N(0, 2 d(E) Id)`, where the energy `E` has its law in this state. The function `d` is deterministic, positive and Hölder continuous.
+  After a smooth cutoff in the energy, the mean square displacement of a finitely supported state, divided by `|t|`, converges as well.
+* **Theorem 2.** The same holds if the variances of the entries are given by random conductances, which are stationary, elliptic and have a
+  finite range of dependence. A matrix `D(E)` replaces `d(E) Id`.
+* **Theorem 3.** Take a state supported near one site, and keep only its energies in a window of width `δ_r` around `E ∈ I`, where
+  `δ_r → 0` and `r² δ_r → ∞` as `r → ∞`. Then the law of its position at the time `r² t`, divided by `r`, is close to one Gaussian law with
+  the covariance `2 |t| D(E)`, uniformly in `E`, in the state and in bounded `t`. Here the lower bound for `M` also depends on the cutoff
+  function and on the size of the support.
+
+The lower bounds for `M` are not computed. -/
 theorem main : Theorem1 ∧ Theorems2and3 := by
   sorry
 

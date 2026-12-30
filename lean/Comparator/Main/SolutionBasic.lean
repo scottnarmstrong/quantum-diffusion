@@ -37,6 +37,8 @@ only Mathlib. The definitions are copied word for word from the library; the fil
 * `Theorems2and3`: random conductances, and diffusion at one energy, copied from `QD.RandomLocal.Stmt`. The two theorems share the
   diffusion matrix, so they are one statement.
 
+The comments write `ā` for the homogenized matrix, which is called `a_hom` in the paper.
+
 The last theorem states the results in `Solution.lean`. This file has the same definitions as `Challenge.lean`.
 -/
 
@@ -572,7 +574,7 @@ def Theorem1 : Prop :=
               Tendsto (fun t : ℝ => |t|⁻¹ * sqDisplacement M (evol Φ t (Φ F ψ)) 0)
                 (comap (fun t : ℝ => |t|) atTop) (𝓝 (6 * ∫ s in Set.Icc a b, d s ∂μ)))
 
-/-- **Theorems 2 and 3 (Theorem 2 and Theorem 3), jointly**.
+/-- **Theorems 2 and 3**, as one statement.
 
 Quantifier order: `∀` law `μc` of `c` with `c_*`, `R_dep` satisfying (C1)–(C3), `∀ I`, `∃ M₀ C` and `∃ M₁ : (χ, l) ↦ M₁ χ l`,
 [`ā` exists] `∧ ∀ M ≥ M₀`, `∃ D_M` with the deterministic bounds, such that for every probability space carrying `(c, H)` with `law(c) = μc`

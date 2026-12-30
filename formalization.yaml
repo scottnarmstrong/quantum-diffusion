@@ -28,7 +28,7 @@ classification:
 sources:
   - title: "Quantum diffusion in Wegner's orbital model"
     authors: ["AI agents"]
-    type: "article"
+    type: "paper"
     location: "paper/quantum-diffusion.pdf: Theorems 1, 2 and 3, Proposition 1.1, and the propositions and lemmas of Sections 3 to 22"
     relationship: "formalizes"
     note: >-
