@@ -188,4 +188,4 @@ Theorems 1, 2 and 3, with everything they use, have been proved in Lean from the
 
 ## Authors, citation and license
 
-The authors of this repository are Scott Armstrong, Ahmed Bou-Rabee and Tuomo Kuusi. To cite it, use [`CITATION.cff`](CITATION.cff). The Lean code and the programs are licensed under the [Apache License 2.0](LICENSE). The paper, the texts and the figures are not covered by this license; all rights to them are reserved.
+The authors of this repository are Scott Armstrong, Ahmed Bou-Rabee and Tuomo Kuusi. To cite it, use [`CITATION.cff`](CITATION.cff). The Lean code and the programs are licensed under the [Apache License 2.0](LICENSE). The paper, the texts and the figures are licensed under the [Creative Commons Attribution 4.0 International License](paper/LICENSE) (CC BY 4.0).

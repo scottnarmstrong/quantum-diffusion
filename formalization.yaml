@@ -34,8 +34,25 @@ sources:
     note: >-
       lean/docs/correspondence.md maps the statements of the paper to the Lean
       declarations, and lean/docs/differences.md lists the differences.
-    license: "all rights reserved; included for reference, not covered by the Apache-2.0 license of the code"
+    license: "CC-BY-4.0"
     author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/cslib-community/cslib-frontier"
+    relationship: "builds-on"
+    note: "Not a dependency. The interlacing of eigenvalues (lean/QD/Proofs/CauchyInterlacing.lean) is adapted from it; that code is by Karn Seth."
+  - id: "https://github.com/scottnarmstrong/KPZ-directed-landscape"
+    relationship: "builds-on"
+    note: "Not a dependency. The construction of Brownian motion (lean/QD/Lib/Wiener) is adapted from it, where it was contributed by Chris Janjigian."
+  - id: "https://github.com/scottnarmstrong/HighContrastHomogenization"
+    relationship: "builds-on"
+    note: "Not a dependency. The files on Schatten norms (lean/QD/Proofs/SchattenInequalities) are adapted from it."
+  - id: "https://github.com/scottnarmstrong/Critical2DKPZ"
+    relationship: "builds-on"
+    note: "Not a dependency. The Gaussian isoperimetric inequality (lean/QD/Proofs/GaussianIsoperimetry) comes from it, through an unpublished project."
+  - id: "https://github.com/scottnarmstrong/elboim-sly"
+    relationship: "builds-on"
+    note: "Not a dependency. The construction of Wiener measure in lean/QD/Proofs/FollmerDrift comes from it, through an unpublished project. lean/docs/credits.md has the complete list of credits."
 
 status:
   scope: >-
